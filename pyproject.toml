@@ -9,6 +9,7 @@ dependencies = [
     "aiohttp",
     "pydantic",
     "python-dotenv",
+    "pydantic-settings>=2.16.3",
 ]
 
 [dependency-groups]

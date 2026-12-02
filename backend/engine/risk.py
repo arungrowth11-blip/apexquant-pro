@@ -74,9 +74,15 @@ class RiskState(BaseModel):
 
     def reset_daily(self) -> None:
         self.daily_r = Decimal(0)
+        if self.halt_reason == "daily_drawdown_limit":
+            self.halted = False
+            self.halt_reason = ""
 
     def reset_weekly(self) -> None:
         self.weekly_r = Decimal(0)
+        if self.halt_reason == "weekly_drawdown_limit":
+            self.halted = False
+            self.halt_reason = ""
 
 
 def fractional_kelly_fraction(

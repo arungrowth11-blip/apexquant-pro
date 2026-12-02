@@ -21,6 +21,11 @@ def test_daily_three_r_kill_switch_halts_trading():
     assert state.halt_reason == "daily_drawdown_limit"
     assert state.can_trade(3, config) == (False, "daily_drawdown_limit")
 
+    state.reset_daily()
+    assert state.daily_r == Decimal(0)
+    assert state.halted is False
+    assert state.can_trade(3, config) == (True, "OK")
+
 
 def test_weekly_six_r_kill_switch_halts_trading():
     config = RiskConfig(daily_limit_r=Decimal(-99))
@@ -34,6 +39,11 @@ def test_weekly_six_r_kill_switch_halts_trading():
     assert state.halted is True
     assert state.halt_reason == "weekly_drawdown_limit"
     assert state.can_trade(6, config)[0] is False
+
+    state.reset_weekly()
+    assert state.weekly_r == Decimal(0)
+    assert state.halted is False
+    assert state.can_trade(100, config) == (True, "OK")
 
 
 def test_consecutive_loss_cooldown_expires_by_bar_index():

@@ -16,3 +16,10 @@
 | Pure NumPy GARCH/HRP instead of TA-Lib | Avoids C-compiler-dependent packages while preserving deterministic, testable volatility and allocation math. |
 | Fractional Kelly and volatility scalar both capped | Prevents legacy Kelly overflow while limiting position size under high-volatility regimes. |
 | Hard `-3R` daily / `-6R` weekly halt plus loss cooldown | Enforces the live-safety drawdown kill switch as deterministic engine state, independent of UI or data layers. |
+| Daily/weekly risk halts clear on their period boundary; explicit `/kill` remains persistent | Lets the walk-forward audit resume after a daily loss cap while preserving a manual, restart-safe live kill state. |
+| `pydantic-settings` with hard-locked `SHADOW_PAPER_MODE=True` | Centralizes typed configuration from `.env` while making accidental live-capital activation impossible in this phase. |
+| SQLite WAL in `data_cache/apexquant.db` | Provides durable local candle/funding cache, paper positions, trade audit trail, R tracker, and bot state without an external database. |
+| Admin-only Telegram commands with offline `handle_update()` | Enforces a single authorized operator while allowing deterministic tests without network access or bot tokens. |
+| REST backfill on WebSocket reconnect + path-filtered message handling | Prevents missed closed candles and duplicate processing during transient Binance stream failures. |
+| Conservative baseline trade stats for backtest/runner sizing | Avoids small-sample Kelly estimates shutting sizing to zero after an early losing streak while keeping fractional-Kelly and risk caps active. |
+| Public Binance endpoints only | Satisfies shadow-paper scope and prevents credential exposure or authenticated order placement before the live gate. |
