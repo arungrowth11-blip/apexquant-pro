@@ -1,8 +1,17 @@
 # STATE.md
 
 ## Phase 0: Foundation & Legacy Audit
+- Status: complete.
 - Host: Mumbai Oracle VPS, Ubuntu 20.04, aarch64.
 - Runtime: `uv`-managed Python 3.12.
 - Isolation walls: `backend/engine/`, `backend/data/`, `android/`.
-- Current work: foundation setup and read-only audit of the legacy bot.
+- Read-only audit of the legacy bot completed; salvageable math documented in `legacy_audit/AUDIT_REPORT.md`.
+
+## Phase 1: Pure Quant Engine & Anti-Lookahead Shield
+- Status: complete (2026-12-02).
+- `backend/engine/accounting.py`: Decimal-based perpetual accounting with isolated/cross margin, leverage, exact liquidation price, funding, dynamic slippage, mandatory 14 bps round-trip fees, net PnL, R-multiples, and corrected partial-TP allocation.
+- `backend/engine/risk.py`: volatility-targeted and fractional-Kelly sizing with safety caps, `-3R` daily / `-6R` weekly kill switches, and consecutive-loss cooldown.
+- `backend/engine/features.py`: causal OFI/volume-delta z-scores, EWMA/GARCH(1,1) volatility, rolling cointegration spread z-score, Hurst regime filter, and pure NumPy HRP weights.
+- `backend/engine/strategy.py`: deterministic LONG/SHORT/FLAT/HALTED decisions combining regime, multi-factor alpha, risk state, and ATR stops/targets.
+- Verification: `uv run ruff check backend/` passed; `uv run pytest backend/tests/ -v` reported 15 passed.
 - Live trading remains disabled until the 14-day shadow-paper gate is satisfied.
