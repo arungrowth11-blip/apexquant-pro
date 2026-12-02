@@ -1,0 +1,22 @@
+[project]
+name = "apexquant-pro"
+version = "0.1.0"
+description = "Disciplined quantitative trading foundation with isolated engine, data, and Android walls."
+requires-python = ">=3.12"
+dependencies = [
+    "numpy",
+    "pandas",
+    "aiohttp",
+    "pydantic",
+    "python-dotenv",
+]
+
+[dependency-groups]
+dev = [
+    "pytest",
+    "ruff",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["backend/tests"]
